@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  worker1:
+    build: .
+    command: ["ABC"]
+  worker2:
+    build: .
+    command: ["DEF"]
+  worker3:
+    build: .
+    command: ["GHI"]
+  worker4:
+    build: .
+    command: ["JKL"]
+  worker5:
+    build: .
+    command: ["MNO"]
+  worker6:
+    build: .
+    command: ["PQR"]
+  worker7:
+    build: .
+    command: ["STU"]
+  worker8:
+    build: .
+    command: ["VWX"]
+  worker9:
+    build: .
+    command: ["YZ"]
+  # You can add a 10th if you want even smaller splits!

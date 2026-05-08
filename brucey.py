@@ -1,12 +1,24 @@
+import sys
 from Crypto.Cipher import AES
 import itertools
 import string
 
-key_strings = [''.join(p) for p in itertools.product(string.ascii_uppercase, repeat=6)]
 
-with open("ciphertext", "rb") as f:
+if len(sys.argv) > 1:
+    target_starts = sys.argv[1]
+else:
+    target_starts = string.ascii_uppercase
+
+
+key_strings = (
+    first + ''.join(rest) 
+    for first in target_starts
+    for rest in itertools.product(string.ascii_uppercase, repeat=5)
+    )
+
+with open("assignment-ciphertext", "rb") as f:
     ciphertext = f.read()
-with open("nonce", "rb") as f:
+with open("assignment-nonce", "rb") as f:
     nonce = f.read()
 
 def is_valid_english(data):
